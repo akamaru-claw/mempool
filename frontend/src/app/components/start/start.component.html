@@ -11,6 +11,13 @@
 
 <div *ngIf="countdown > 0" class="warning-label">{{ eventName }} in {{ countdown | number }} block{{ countdown === 1 ? '' : 's' }}!</div>
 
+<div class="learn-mode-toggle" *ngIf="!learnModeActive">
+  <button type="button" class="btn btn-sm btn-learn" (click)="enterLearnMode()" ngbTooltip="Lernmodus starten" placement="bottom" container="body">
+    <fa-icon [icon]="['fas', 'graduation-cap']" [fixedWidth]="true"></fa-icon>
+    <span class="d-none d-md-inline">Lernmodus</span>
+  </button>
+</div>
+
 <div class="blockchain-wrapper" [class.time-ltr]="timeLtr" [class.time-rtl]="!timeLtr" #blockchainWrapper>
   <div id="blockchain-container" [dir]="timeLtr ? 'rtl' : 'ltr'" #blockchainContainer
     [class.with-menu]="hasMenu"

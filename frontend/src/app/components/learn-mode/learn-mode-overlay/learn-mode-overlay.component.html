@@ -1,0 +1,45 @@
+<ng-container *ngIf="active">
+  <div class="learn-mode-backdrop"></div>
+
+  <div *ngIf="targetFound && targetRect" class="learn-mode-highlight"
+    [style.left.px]="targetRect.left - 6"
+    [style.top.px]="targetRect.top - 6"
+    [style.width.px]="targetRect.width + 12"
+    [style.height.px]="targetRect.height + 12">
+  </div>
+
+  <div class="learn-mode-card"
+    [style.left]="tooltip.left"
+    [style.top]="tooltip.top"
+    [style.transform]="tooltip.transform">
+    <div class="learn-mode-header">
+      <fa-icon [icon]="['fas', 'graduation-cap']" [fixedWidth]="true"></fa-icon>
+      <span>Lernmodus</span>
+      <button type="button" class="btn-close-learn" (click)="close()" aria-label="Lernmodus schließen">
+        <fa-icon [icon]="['fas', 'times']" [fixedWidth]="true"></fa-icon>
+      </button>
+    </div>
+
+    <div class="learn-mode-progress">
+      <span *ngFor="let step of steps; let i = index"
+        class="step-dot"
+        [class.active]="i === stepIndex"
+        [class.visited]="i < stepIndex"></span>
+    </div>
+
+    <div class="learn-mode-body">
+      <h6 class="step-title">{{ currentStep.title }}</h6>
+      <p class="step-text">{{ currentStep.text }}</p>
+    </div>
+
+    <div class="learn-mode-footer">
+      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="previous()" [disabled]="stepIndex === 0">
+        <fa-icon [icon]="['fas', 'arrow-left']" [fixedWidth]="true"></fa-icon> Zurück
+      </button>
+      <span class="step-counter">{{ stepIndex + 1 }} / {{ steps.length }}</span>
+      <button type="button" class="btn btn-primary btn-sm" (click)="next()" [disabled]="stepIndex === steps.length - 1">
+        Weiter <fa-icon [icon]="['fas', 'arrow-right']" [fixedWidth]="true"></fa-icon>
+      </button>
+    </div>
+  </div>
+</ng-container>

@@ -73,6 +73,29 @@
   padding: 6px 4px;
   margin-top: -10px;
 }
+
+.learn-mode-toggle {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 11;
+
+  .btn-learn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(var(--bs-primary-rgb, 74, 144, 226), 0.15);
+    border: 1px solid rgba(var(--bs-primary-rgb, 74, 144, 226), 0.5);
+    color: var(--fg, #f1f1f1);
+    transition: background 0.15s, border-color 0.15s;
+
+    &:hover {
+      background: rgba(var(--bs-primary-rgb, 74, 144, 226), 0.3);
+      border-color: rgba(var(--bs-primary-rgb, 74, 144, 226), 0.8);
+    }
+  }
+}
+
 // Fireworks
 
 $particles: 50;

@@ -5,6 +5,7 @@ import { specialBlocks } from '@app/app.constants';
 import { BlockExtended } from '@interfaces/node-api.interface';
 import { Router, ActivatedRoute } from '@angular/router';
 import { handleDemoRedirect } from '@app/shared/common.utils';
+import { LearnModeService } from '@components/learn-mode/learn-mode.service';
 
 @Component({
   selector: 'app-start',
@@ -61,11 +62,15 @@ export class StartComponent implements OnInit, AfterViewChecked, OnDestroy {
 
   hasMenu = false;
 
+  learnModeActive = false;
+  learnModeSubscription: Subscription;
+
   constructor(
     public stateService: StateService,
     private cd: ChangeDetectorRef,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    public learnModeService: LearnModeService,
   ) {
     this.isiOS = ['iPhone','iPod','iPad'].includes((navigator as any)?.userAgentData?.platform || navigator.platform);
     if (this.stateService.network === '') {
@@ -74,6 +79,11 @@ export class StartComponent implements OnInit, AfterViewChecked, OnDestroy {
   }
 
   ngOnInit() {
+    this.learnModeSubscription = this.learnModeService.isActive().subscribe(active => {
+      this.learnModeActive = active;
+      this.cd.markForCheck();
+    });
+
     handleDemoRedirect(this.route, this.router);
 
     this.firstPageWidth = 40 + (this.blockWidth * this.dynamicBlocksAmount);
@@ -500,7 +510,12 @@ export class StartComponent implements OnInit, AfterViewChecked, OnDestroy {
     this.applyScrollLeft();
   }
 
+  enterLearnMode(): void {
+    this.learnModeService.start();
+  }
+
   ngOnDestroy() {
+    this.learnModeSubscription?.unsubscribe();
     // clean up scroll position to prevent caching wrong scroll in Firefox
     this.setScrollLeft(0);
     this.timeLtrSubscription.unsubscribe();

@@ -18,6 +18,7 @@ import { SeoService } from '@app/services/seo.service';
 import { OpenGraphService } from '@app/services/opengraph.service';
 import { ZoneService } from '@app/services/zone-shim.service';
 import { SharedModule } from '@app/shared/shared.module';
+import { LearnModeModule } from '@components/learn-mode/learn-mode.module';
 import { StorageService } from '@app/services/storage.service';
 import { HttpCacheInterceptor } from '@app/services/http-cache.interceptor';
 import { LanguageService } from '@app/services/language.service';
@@ -63,7 +64,8 @@ const providers = [
     bootstrap: [AppComponent], imports: [BrowserModule,
         AppRoutingModule,
         BrowserAnimationsModule,
-        SharedModule
+        SharedModule,
+        LearnModeModule
       ],
       providers: [
         provideHttpClient(withInterceptorsFromDi()),
